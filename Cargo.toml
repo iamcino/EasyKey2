@@ -1,10 +1,12 @@
 [workspace]
 resolver = "2"
 members = ["crates/easykey-engine", "crates/easykey-install", "crates/easykey-setup", "crates/easykey-tip", "crates/easykey2"]
-exclude = ["crates/icu-segmenter-data"]
+exclude = ["crates/easykey-ui-winui3", "crates/icu-segmenter-data", "vendor/windows-reactor-0.101.0"]
 
 # Asian word lists; see tools/trim_icu_data.py.
 [patch.crates-io]
+cino-ui = { git = "https://github.com/iamcino/Cino-UI", rev = "0b3b716634662e4fa1a0bc24370703beda8e4932" }
+windows-reactor = { path = "vendor/windows-reactor-0.101.0" }
 icu_segmenter_data = { path = "crates/icu-segmenter-data" }
 
 [workspace.package]
